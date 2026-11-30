@@ -10,3 +10,10 @@ work/
 data/
 quarantine/
 *.log
+dist/
+target/
+src-tauri/target/
+src-tauri/gen/schemas/
+.playwright-cli/
+output/
+.cache/

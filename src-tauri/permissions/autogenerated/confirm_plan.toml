@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-confirm-plan"
+description = "Enables the confirm_plan command without any pre-configured scope."
+commands.allow = ["confirm_plan"]
+
+[[permission]]
+identifier = "deny-confirm-plan"
+description = "Denies the confirm_plan command without any pre-configured scope."
+commands.deny = ["confirm_plan"]

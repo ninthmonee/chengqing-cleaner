@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Local primary window with bounded business commands",
+  "windows": ["main"],
+  "permissions": [
+    "core:default", "core:window:allow-set-size", "core:window:allow-set-min-size",
+    "allow-get-overview", "allow-get-scopes", "allow-start-scan", "allow-get-scan-status", "allow-cancel-scan",
+    "allow-prepare-plan", "allow-prepare-restore", "allow-prepare-purge", "allow-confirm-plan", "allow-execute-plan",
+    "allow-stop-execution", "allow-list-vault", "allow-list-history", "allow-get-pending", "allow-generate-summary",
+    "allow-export-summary", "allow-get-settings", "allow-update-preferences", "allow-save-provider", "allow-remove-provider",
+    "allow-test-provider", "allow-request-ai-advice", "allow-show-main", "allow-open-privacy-settings",
+    "allow-list-protections", "allow-protect-item", "allow-remove-protection", "allow-cancel-pending", "allow-recheck-pending",
+    "allow-get-homebrew-preview", "allow-inspect-storage", "allow-cancel-inspection"
+  ]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-scopes"
+description = "Enables the get_scopes command without any pre-configured scope."
+commands.allow = ["get_scopes"]
+
+[[permission]]
+identifier = "deny-get-scopes"
+description = "Denies the get_scopes command without any pre-configured scope."
+commands.deny = ["get_scopes"]

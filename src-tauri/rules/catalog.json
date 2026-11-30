@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "rules": [
+    {
+      "id": "vscode-network-cache", "scope": "cache", "path": "Library/Caches/com.microsoft.VSCode",
+      "appId": "vscode", "app": "Visual Studio Code", "name": "网络与渲染缓存", "category": "cache",
+      "executable": true, "processes": ["Code", "Code Helper"], "bundleIds": ["com.microsoft.VSCode"],
+      "includes": ["Cache", "Code Cache", "GPUCache", "DawnCache", "Cache.db", "Cache.db-wal", "Cache.db-shm", "fsCachedData"],
+      "exclusions": ["Local Storage", "Session Storage", "IndexedDB", "Cookies", "Preferences", "Local State", "Service Worker"],
+      "reason": "仅识别已知网络和渲染缓存；工作区状态、会话和未知子目录保留。",
+      "impact": "下次启动或访问资源时需要重新生成或下载缓存。"
+    },
+    {
+      "id": "spotify-network-cache", "scope": "cache", "path": "Library/Caches/com.spotify.client",
+      "appId": "spotify", "app": "Spotify", "name": "网络与渲染缓存", "category": "cache",
+      "executable": true, "processes": ["Spotify"], "bundleIds": ["com.spotify.client"],
+      "includes": ["Cache", "Code Cache", "GPUCache", "Cache.db", "Cache.db-wal", "Cache.db-shm", "fsCachedData"],
+      "exclusions": ["Storage", "PersistentCache", "offline", "Offline", "Users", "Local Storage", "IndexedDB", "prefs", "licenses"],
+      "reason": "仅识别已知网络和渲染缓存；离线下载、账户资料及未知内容保留。未核实的版本布局不会扩大处理范围。",
+      "impact": "网络与界面缓存需要重新生成；此规则不主动扫描离线音乐目录。"
+    },
+    {
+      "id": "xcode-network-cache", "scope": "cache", "path": "Library/Caches/com.apple.dt.Xcode",
+      "appId": "xcode", "app": "Xcode", "name": "网络与渲染缓存", "category": "cache",
+      "executable": true, "processes": ["Xcode", "xcodebuild"], "bundleIds": ["com.apple.dt.Xcode"],
+      "includes": ["Cache", "GPUCache", "Cache.db", "Cache.db-wal", "Cache.db-shm", "fsCachedData", "WebKitCache"],
+      "exclusions": ["Archives", "SourcePackages", "UserData", "DocumentationCache"],
+      "reason": "仅匹配明确的网络和渲染缓存叶；归档、源码依赖及未知目录保留。",
+      "impact": "部分界面和网络资源需要重新生成或下载。"
+    },
+    {
+      "id": "safari-network-cache", "scope": "browser", "path": "Library/Caches/com.apple.Safari",
+      "appId": "safari", "app": "Safari", "name": "网页资源缓存", "category": "cache",
+      "executable": true, "processes": ["Safari", "com.apple.WebKit"], "bundleIds": ["com.apple.Safari"],
+      "includes": ["Cache.db", "Cache.db-wal", "Cache.db-shm", "fsCachedData", "WebKitCache"],
+      "exclusions": ["Cookies", "LocalStorage", "Local Storage", "SessionStorage", "IndexedDB", "Databases"],
+      "reason": "仅识别网络资源缓存；登录状态、站点资料和未知内容保留。",
+      "impact": "网页资源需要重新下载；规则不包含浏览历史与站点资料。"
+    },
+    {
+      "id": "chrome-profile-cache", "scope": "browser", "path": "Library/Caches/Google/Chrome",
+      "appId": "chrome", "app": "Google Chrome", "name": "配置档案中的资源缓存", "category": "cache",
+      "executable": true, "processes": ["Google Chrome", "Chrome Helper"], "bundleIds": ["com.google.Chrome"],
+      "includes": ["Default/Cache", "Default/Code Cache", "Default/GPUCache", "Profile */Cache", "Profile */Code Cache", "Profile */GPUCache", "ShaderCache", "GrShaderCache", "GraphiteDawnCache", "DawnGraphiteCache"],
+      "exclusions": ["Default/Service Worker", "Profile */Service Worker", "Default/Local Storage", "Profile */Local Storage", "Default/IndexedDB", "Profile */IndexedDB"],
+      "reason": "按配置档案识别资源缓存；离线站点数据、会话和未知路径保留。",
+      "impact": "网页和图形缓存需要重新生成或下载。"
+    },
+    {
+      "id": "wechat-documents-readonly", "scope": "data", "path": "Library/Containers/com.tencent.xinWeChat/Data/Documents",
+      "appId": "wechat", "app": "微信", "name": "聊天资料与本地文件", "category": "userData",
+      "executable": false, "processes": [], "bundleIds": ["com.tencent.xinWeChat"], "includes": [], "exclusions": [],
+      "reason": "用户资料仅识别占用，请通过所属应用管理并核对备份。", "impact": "可能包含无法重新生成的聊天资料与附件。"
+    },
+    {
+      "id": "safari-preferences-readonly", "scope": "preferences", "path": "Library/Preferences/com.apple.Safari.plist",
+      "appId": "safari", "app": "Safari", "name": "应用偏好", "category": "preferences",
+      "executable": false, "processes": [], "bundleIds": ["com.apple.Safari"], "includes": [], "exclusions": [],
+      "reason": "偏好承载用户选择，仅识别占用。", "impact": "处理会影响个人设置。"
+    },
+    {
+      "id": "wechat-preferences-readonly", "scope": "preferences", "path": "Library/Preferences/com.tencent.xinWeChat.plist",
+      "appId": "wechat", "app": "微信", "name": "应用偏好", "category": "preferences",
+      "executable": false, "processes": [], "bundleIds": ["com.tencent.xinWeChat"], "includes": [], "exclusions": [],
+      "reason": "偏好承载用户选择，仅识别占用。", "impact": "处理会影响个人设置。"
+    },
+    {
+      "id": "ollama-models-readonly", "scope": "models", "path": ".ollama/models",
+      "appId": "ollama", "app": "Ollama", "name": "本地模型资源", "category": "models",
+      "executable": false, "processes": [], "bundleIds": ["com.electron.ollama"], "includes": [], "exclusions": [],
+      "reason": "模型是受管理功能资源，仅识别占用。", "impact": "处理可能影响离线功能，请通过模型管理器操作。"
+    }
+  ]
+}

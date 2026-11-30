@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-recheck-pending"
+description = "Enables the recheck_pending command without any pre-configured scope."
+commands.allow = ["recheck_pending"]
+
+[[permission]]
+identifier = "deny-recheck-pending"
+description = "Denies the recheck_pending command without any pre-configured scope."
+commands.deny = ["recheck_pending"]

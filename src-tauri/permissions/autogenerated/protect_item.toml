@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-protect-item"
+description = "Enables the protect_item command without any pre-configured scope."
+commands.allow = ["protect_item"]
+
+[[permission]]
+identifier = "deny-protect-item"
+description = "Denies the protect_item command without any pre-configured scope."
+commands.deny = ["protect_item"]

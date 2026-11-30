@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "澄清",
+  "version": "0.2.0",
+  "identifier": "com.chengqing.cleaner",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [{
+      "label": "main", "title": "澄清", "width": 386, "height": 617,
+      "minWidth": 360, "minHeight": 520, "resizable": true, "center": true,
+      "visible": true, "backgroundColor": "#161c19"
+    }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost http://127.0.0.1:1420 ws://127.0.0.1:1420; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'",
+      "capabilities": ["main", "tray"]
+    }
+  },
+  "bundle": {
+    "active": true, "targets": ["app"], "category": "Utility",
+    "shortDescription": "按应用理解文件，分项清理与恢复",
+    "macOS": {"minimumSystemVersion": "13.0"},
+    "icon": ["icons/icon.png", "icons/icon.icns"]
+  }
+}

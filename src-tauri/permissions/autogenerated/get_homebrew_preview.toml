@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-homebrew-preview"
+description = "Enables the get_homebrew_preview command without any pre-configured scope."
+commands.allow = ["get_homebrew_preview"]
+
+[[permission]]
+identifier = "deny-get-homebrew-preview"
+description = "Denies the get_homebrew_preview command without any pre-configured scope."
+commands.deny = ["get_homebrew_preview"]
